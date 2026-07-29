@@ -2,9 +2,11 @@
 
 An autonomous AI-powered research pipeline that performs web research, extracts relevant information, generates structured reports, and evaluates its own output through a multi-agent workflow.
 
-## Live Demo
+## Demo
 
-**Application:** https://multi-agent-research-system-cofqqslrvdsoqprsmugb7n.streamlit.app/
+**Live Application:** https://multi-agent-research-system-cofqqslrvdsoqprsmugb7n.streamlit.app/
+
+**Video Walkthrough:** https://drive.google.com/drive/folders/1tqySos9rIAww6SuiuM2hV6D8UO-9ypQQ?usp=drive_link
 
 ## Overview
 
@@ -17,12 +19,12 @@ The workflow is designed to demonstrate agent-based AI systems, automated resear
 ## Features
 
 * Automated web research
-* Multi-agent architecture
+* Multi-agent architecture with independently specialized agents
 * Intelligent content extraction and processing
 * Structured report generation
 * Automated report evaluation and feedback
 * Interactive Streamlit interface
-* Powered by Google's Gemini models
+* LLM-agnostic backend powered by OpenRouter, currently running Meta Llama 3.3 70B Instruct
 
 ---
 
@@ -55,11 +57,28 @@ Evaluates the generated report, assigns a quality rating, and provides improveme
 * Python 3.11+
 * LangChain
 * LangGraph
-* Google Gemini 2.5 Flash
+* OpenRouter (Meta Llama 3.3 70B Instruct)
 * Streamlit
 * Tavily Search API
 * BeautifulSoup4
 * Pandas
+
+---
+
+## LLM Configuration
+
+The system accesses its language model through OpenRouter's OpenAI-compatible API, using LangChain's `ChatOpenAI` client pointed at OpenRouter's endpoint:
+
+```python
+llm = ChatOpenAI(
+    model="meta-llama/llama-3.3-70b-instruct",
+    base_url="https://openrouter.ai/api/v1",
+    api_key=os.getenv("OPENROUTER_API_KEY"),
+    temperature=0,
+)
+```
+
+Temperature is set to `0` to keep outputs deterministic and factual, which suits research report generation. Because OpenRouter exposes a single OpenAI-compatible interface across many model providers, the underlying model can be swapped by changing the `model` parameter alone, with no changes to agent logic.
 
 ---
 
@@ -122,7 +141,7 @@ pip install -r requirements.txt
 Create a `.env` file in the project root:
 
 ```env
-GOOGLE_API_KEY=your_google_api_key
+OPENROUTER_API_KEY=your_openrouter_api_key
 TAVILY_API_KEY=your_tavily_api_key
 ```
 
@@ -169,7 +188,7 @@ The application can be deployed on Streamlit Community Cloud.
 4. Add the following secrets:
 
 ```toml
-GOOGLE_API_KEY = "your_google_api_key"
+OPENROUTER_API_KEY = "your_openrouter_api_key"
 TAVILY_API_KEY = "your_tavily_api_key"
 ```
 
@@ -183,16 +202,8 @@ TAVILY_API_KEY = "your_tavily_api_key"
 * Research report export (PDF/DOCX)
 * Citation and reference generation
 * Memory-enabled agents
-* Support for additional LLM providers
+* Model comparison across additional OpenRouter-hosted LLMs
 * Advanced source ranking and verification
-
----
-
-## Author
-
-Raghuvendra Kumar
-
-GitHub: https://github.com/raghuvendra34
 
 ---
 
