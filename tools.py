@@ -2,13 +2,12 @@ from langchain.tools import tool
 import requests
 from bs4 import BeautifulSoup
 import os
-from tavily import  TavilyClient
+from tavily import TavilyClient
 from dotenv import load_dotenv
-from rich import print
+
 load_dotenv()
 
-tavily = TavilyClient(api_key=os.getenv("TAVILY_API_KEY")) 
-
+tavily = TavilyClient(api_key=os.getenv("TAVILY_API_KEY"))
 
 
 def web_search(query : str) -> str:

@@ -1,5 +1,5 @@
 from langchain.agents import create_agent
-from langchain_google_genai import ChatGoogleGenerativeAI
+from langchain_openai import ChatOpenAI
 from langchain_core.prompts import ChatPromptTemplate
 from langchain_core.output_parsers import StrOutputParser
 from tools import web_search , scrape_url
@@ -8,7 +8,14 @@ from dotenv import load_dotenv
 load_dotenv()
 
 # Setting up the model 
-llm = ChatGoogleGenerativeAI(model= "gemini-2.5-flash",temperature=0)
+import os
+
+llm = ChatOpenAI(
+    model="meta-llama/llama-3.3-70b-instruct",
+    base_url="https://openrouter.ai/api/v1",
+    api_key=os.getenv("OPENROUTER_API_KEY"),
+    temperature=0,
+)
 
 # First agent
 def build_search_agent():

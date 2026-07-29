@@ -413,8 +413,58 @@ if run_btn:
         time.sleep(0.3)
 
     except Exception as e:
-        st.error(f"Pipeline error: {e}")
-        st.stop()
+        error = str(e).lower()
+
+        if (
+            "429" in error
+            or "rate_limit" in error
+            or "quota" in error
+            or "tokens per day" in error
+            or "resourceexhausted" in error
+            or "limit reached" in error
+        ):
+
+            st.error("⚠️ API Token Limit Exceeded")
+
+            st.markdown("""
+### Live Demo Temporarily Unavailable
+
+This application uses a **free AI API** for report generation.
+
+The API provider has temporarily exhausted today's free token quota.
+
+## 🎥 Watch Complete Project Demonstration
+
+You can still see the full working project here:
+""")
+
+            st.link_button(
+                "▶️ Watch Demo Video",
+                "https://drive.google.com/drive/folders/1tqySos9rIAww6SuiuM2hV6D8UO-9ypQQ?usp=drive_link",
+                use_container_width=True
+            )
+
+            st.info("""
+**The demo video includes:**
+
+✅ Search Agent
+
+✅ Reader Agent
+
+✅ Writer Chain
+
+✅ Critic Chain
+
+✅ Complete Report Generation
+
+✅ Download Feature
+""")
+
+            st.stop()
+
+        else:
+            st.exception(e)
+            st.stop()
 
     # ── Results ────────────────────────────────────────────────────────────────
     st.markdown("<br>", unsafe_allow_html=True)
@@ -462,7 +512,7 @@ if run_btn:
 # ── Footer ─────────────────────────────────────────────────────────────────────
 st.markdown("""
 <div class="footer">
-    Built with LangChain · Gemini 2.5 Flash · Streamlit &nbsp;·&nbsp;
+    Built with LangChain · OpenRouter · Streamlit &nbsp;·&nbsp;
     <a href="https://github.com/raghuvendra34" target="_blank">github.com/raghuvendra34</a>
 </div>
 """, unsafe_allow_html=True)
