@@ -207,6 +207,18 @@ TAVILY_API_KEY = "your_tavily_api_key"
 
 ---
 
+## LangGraph pipeline (`graph_pipeline.py`)
+
+The original `pipeline.py` runs Search -> Reader -> Writer -> Critic in a fixed sequence, and the Critic's feedback is printed and discarded. `graph_pipeline.py` expresses the same four stages as a LangGraph `StateGraph` with shared state (`ResearchState`) and closes the review loop:
+
+- Nodes: `search`, `reader`, `writer`, `critic` (agents/chains reused from `agents.py`)
+- A conditional edge after `critic` parses the `Rating: X/10` score: rating >= 7.0 ends the run; otherwise the report loops back to `writer` with the critic's feedback appended to its input
+- The loop is bounded (`MAX_REVISIONS = 2`) so it always terminates
+
+Run it the same way: `python graph_pipeline.py`
+
+---
+
 ## Author
 
 Raghuvendra Kumar
